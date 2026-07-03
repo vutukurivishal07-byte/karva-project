@@ -1,0 +1,19 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "username": "Karva Dev Team",
+  "model": "ollama-cloud/glm-5.2",
+  "default_agent": "project-manager",
+  "instructions": ["AGENTS.md"],
+  "permission": {
+    "edit": "allow",
+    "bash": { "npm *": "allow", "npx *": "allow", "next *": "allow", "node *": "allow", "git *": "allow", "*": "ask" }
+  },
+  "agent": {
+    "project-manager": { "mode": "all", "model": "ollama-cloud/glm-5.2", "description": "Project Manager (GLM-5.2) — coordinates the Karva project, analyzes requests, breaks tasks, delegates, reviews, returns one integrated result." },
+    "ui-ux-designer": { "mode": "all", "model": "ollama-cloud/glm-5.2", "description": "UI/UX Designer (GLM-5.2) — designs layout, visual hierarchy, color, typography, responsive, accessibility for the Karva site." },
+    "frontend-developer": { "mode": "all", "model": "ollama-cloud/kimi-k2.7-code", "description": "Frontend Developer (kimi-k2.7-code) — builds the Karva website in Next.js/React/TypeScript/Tailwind." },
+    "content-seo": { "mode": "all", "model": "ollama-cloud/qwen3.5:397b", "description": "Content & SEO Specialist (qwen3.5:397b) — writes content and optimizes the Karva site for search engines." },
+    "qa-tester": { "mode": "all", "model": "ollama-cloud/deepseek-v4-pro", "description": "QA Tester (deepseek-v4-pro) — verifies quality, responsiveness, and accessibility of the Karva site." },
+    "devops-deployment": { "mode": "all", "model": "ollama-cloud/deepseek-v4-pro", "description": "DevOps & Deployment (deepseek-v4-pro) — handles Git, deployment, domain, and production setup for Karva." }
+  }
+}

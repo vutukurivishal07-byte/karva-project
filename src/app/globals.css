@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0d0a08;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: #f5ead6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Global focus-visible baseline for interactive elements that don't
+   define their own ring. Components with explicit focus styles
+   (e.g. Button.tsx, nav links) override this. */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #ff6b2c;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* dotted leader for menu price rows */
+.dish-leader {
+  flex: 1;
+  border-bottom: 1px dotted rgba(245, 234, 214, 0.2);
+  transform: translateY(-4px);
+}
+
+/* dark-themed map iframe */
+.map-iframe {
+  filter: invert(0.92) hue-rotate(180deg) saturate(0.7) brightness(0.9);
+}
+
+/* Surgical reduced-motion: disable animations (the bob/fade keyframes) and
+   smooth scroll only. We intentionally keep color/opacity/border transitions
+   intact so hover affordances remain visible to users who disable motion.
+   Blanket-disabling transition-duration would also kill hover color/border
+   feedback, which harms usability more than it helps. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-delay: 0s !important;
+  }
+  /* Disable transform/scale/translate animations only */
+  .animate-bob,
+  .animate-fade {
+    animation: none !important;
+  }
+}
