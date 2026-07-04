@@ -35,26 +35,26 @@ export default function Navbar() {
           </span>
         </a>
 
-        <div className="hidden gap-7 lg:flex">
+        <div className="hidden gap-7 md:flex">
           {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="text-xs uppercase tracking-[0.6px] text-muted transition-colors hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
+              className="text-sm uppercase tracking-[0.6px] text-muted transition-colors hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
             >
               {l.label}
             </a>
           ))}
           <a
             href="#contact"
-            className="rounded-full bg-gradient-to-br from-ember to-ember-light px-5 py-2 text-xs font-semibold tracking-wide text-charcoal shadow-ember focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
+            className="rounded-full bg-gradient-to-br from-ember to-ember-light px-5 py-2.5 text-xs font-semibold tracking-wide text-charcoal shadow-ember focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
           >
             Order / Call
           </a>
         </div>
 
         <button
-          className="flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-1.5 rounded lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
+          className="flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-1.5 rounded md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
           aria-label="Toggle menu"
           aria-expanded={open}
           aria-controls="mobile-menu"
@@ -67,12 +67,12 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div id="mobile-menu" className="flex flex-col gap-5 border-t border-line bg-charcoal/98 px-5 py-6 lg:hidden">
+        <div id="mobile-menu" className="flex flex-col gap-5 border-t border-line bg-charcoal/98 px-5 py-6 md:hidden">
           {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="text-sm uppercase tracking-wide text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
+              className="block py-3 text-sm uppercase tracking-wide text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
               onClick={() => setOpen(false)}
             >
               {l.label}
@@ -80,7 +80,7 @@ export default function Navbar() {
           ))}
           <a
             href="#contact"
-            className="rounded-full bg-gradient-to-br from-ember to-ember-light px-5 py-2.5 text-sm font-semibold text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
+            className="block rounded-full bg-gradient-to-br from-ember to-ember-light px-5 py-3 text-sm font-semibold text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
             onClick={() => setOpen(false)}
           >
             Order / Call

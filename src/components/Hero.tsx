@@ -1,4 +1,5 @@
 import Button from "./ui/Button";
+import ScrollReveal from "./ui/ScrollReveal";
 import { business } from "@/data/business";
 
 function StarIcon() {
@@ -39,50 +40,62 @@ export default function Hero() {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1180px] px-5 pt-24">
-        <span className="mb-5 inline-flex items-center gap-2.5 text-xs uppercase tracking-[4px] text-amber">
-          <span className="h-1.5 w-1.5 rounded-full bg-ember shadow-[0_0_12px] shadow-ember" />
-          Charcoal-fired • Kondapur, Hyderabad
-        </span>
-        <h1 className="max-w-[14ch] font-display text-5xl font-black leading-[1.05] tracking-tight text-cream sm:text-7xl md:text-8xl">
-          Where the <span className="italic bg-gradient-to-br from-ember to-amber bg-clip-text text-transparent">smoke</span> hits different.
-        </h1>
-        <p className="mt-2.5 font-display text-xl text-muted sm:text-2xl md:text-3xl">
-          {business.nameTelugu}
-        </p>
-        <p className="mt-6 max-w-2xl text-base font-light text-cream/85 sm:text-lg">
-          {business.concept}
-        </p>
+        <ScrollReveal delay={0}>
+          <span className="mb-5 inline-flex items-center gap-2.5 text-xs uppercase tracking-[4px] text-amber">
+            <span className="h-1.5 w-1.5 rounded-full bg-ember shadow-[0_0_12px] shadow-ember" />
+            Charcoal-fired • Kondapur, Hyderabad
+          </span>
+        </ScrollReveal>
+        <ScrollReveal delay={80}>
+          <h1 className="max-w-[14ch] font-display text-4xl font-black leading-[1.05] tracking-tight text-cream sm:text-7xl md:text-8xl">
+            Where the <span className="italic bg-gradient-to-br from-ember to-amber bg-clip-text text-transparent">smoke</span> hits different.
+          </h1>
+        </ScrollReveal>
+        <ScrollReveal delay={160}>
+          <p className="mt-2.5 font-display text-xl text-muted sm:text-2xl md:text-3xl">
+            {business.nameTelugu}
+          </p>
+        </ScrollReveal>
+        <ScrollReveal delay={240}>
+          <p className="mt-6 max-w-2xl text-base font-light text-cream/85 sm:text-lg">
+            {business.concept}
+          </p>
+        </ScrollReveal>
 
-        <div className="mt-9 flex flex-wrap gap-4">
-          <Button href="#menu">View the Menu →</Button>
-          <Button href="#location" variant="ghost">Find the Stall</Button>
-        </div>
+        <ScrollReveal delay={320}>
+          <div className="mt-9 flex flex-wrap gap-4">
+            <Button href="#menu">View the Menu →</Button>
+            <Button href="#location" variant="ghost">Find the Stall</Button>
+          </div>
+        </ScrollReveal>
 
-        <div className="mt-12 flex flex-wrap items-center gap-8">
-          <div className="flex items-center gap-2">
-            <span className="flex gap-0.5">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <StarIcon key={i} />
-              ))}
-            </span>
-            <span className="font-display text-2xl font-bold text-amber">4.8</span>
-            <span className="text-[11px] uppercase tracking-[2px] text-muted">Google Rating</span>
+        <ScrollReveal delay={400}>
+          <div className="mt-12 flex flex-wrap items-center gap-8">
+            <div className="flex items-center gap-2">
+              <span className="flex gap-0.5">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <StarIcon key={i} />
+                ))}
+              </span>
+              <span className="font-display text-2xl font-bold text-amber">4.8</span>
+              <span className="text-[11px] uppercase tracking-[2px] text-muted">Google Rating</span>
+            </div>
+            <div>
+              <div className="font-display text-2xl font-bold text-amber">5 PM</div>
+              <div className="text-[11px] uppercase tracking-[2px] text-muted">Opens Daily</div>
+            </div>
+            <div>
+              <div className="font-display text-2xl font-bold leading-tight text-amber">Live<br />Charcoal</div>
+              <div className="text-[11px] uppercase tracking-[2px] text-muted">Smoked Fresh</div>
+            </div>
           </div>
-          <div>
-            <div className="font-display text-2xl font-bold text-amber">5 PM</div>
-            <div className="text-[11px] uppercase tracking-[2px] text-muted">Opens Daily</div>
-          </div>
-          <div>
-            <div className="font-display text-2xl font-bold leading-tight text-amber">Live<br />Charcoal</div>
-            <div className="text-[11px] uppercase tracking-[2px] text-muted">Smoked Fresh</div>
-          </div>
-        </div>
+        </ScrollReveal>
       </div>
 
       <a
         href="#about"
         aria-label="Scroll to the about section"
-        className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 text-[11px] uppercase tracking-[3px] text-muted animate-bob focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal rounded"
+        className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 px-4 py-4 text-[11px] uppercase tracking-[3px] text-muted animate-bob focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal rounded"
       >
         Scroll ↓
       </a>

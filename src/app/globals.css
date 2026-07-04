@@ -47,14 +47,10 @@ button:focus-visible {
   html {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-delay: 0s !important;
-  }
-  /* Disable transform/scale/translate animations only */
+  /* Only disable keyframe animations, not all transitions.
+     ScrollReveal handles its own reduced-motion in JS (renders content
+     fully visible with no transition). We only need to kill the CSS
+     keyframe animations (bob, fade) here. */
   .animate-bob,
   .animate-fade {
     animation: none !important;

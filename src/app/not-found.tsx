@@ -12,7 +12,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-gradient-to-br from-ember to-ember-light px-7 py-3.5 text-sm font-semibold text-charcoal shadow-ember"
+        className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-gradient-to-br from-ember to-ember-light px-7 py-4 text-sm font-semibold text-charcoal shadow-ember"
       >
         ← Back to Karva
       </Link>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { menu } from "@/data/menu";
 import SectionHeading, { Accent } from "./ui/SectionHeading";
+import ScrollReveal from "./ui/ScrollReveal";
 
 function ChiliIcon() {
   return (
@@ -29,77 +30,85 @@ export default function Menu() {
   return (
     <section id="menu" className="bg-charcoal-100 py-24">
       <div className="mx-auto max-w-[1180px] px-5">
-        <SectionHeading
-          eyebrow="Straight Off The Flame"
-          title={<>The <Accent>Charcoal</Accent> Menu</>}
-          subtitle="Fired to order over live charcoal. Prices in ₹."
-        />
+        <ScrollReveal>
+          <SectionHeading
+            eyebrow="Straight Off The Flame"
+            title={<>The <Accent>Charcoal</Accent> Menu</>}
+            subtitle="Fired to order over live charcoal. Prices in ₹."
+          />
+        </ScrollReveal>
 
         {/* tabs */}
-        <div className="mb-12 flex flex-wrap justify-center gap-2.5">
-          {menu.map((c) => (
-            <button
-              key={c.id}
-              role="tab"
-              aria-selected={active === c.id}
-              aria-controls="menu-panel"
-              onClick={() => setActive(c.id)}
-              className={`rounded-full border px-5 py-2.5 text-xs tracking-wide transition-all ${
-                active === c.id
-                  ? "border-transparent bg-gradient-to-br from-ember to-ember-light font-semibold text-charcoal"
-                  : "border-line text-muted hover:text-cream"
-              }`}
-            >
-              {c.label}
-            </button>
-          ))}
-        </div>
+        <ScrollReveal delay={80}>
+          <div className="mb-12 flex flex-wrap justify-center gap-2.5">
+            {menu.map((c) => (
+              <button
+                key={c.id}
+                role="tab"
+                aria-selected={active === c.id}
+                aria-controls="menu-panel"
+                onClick={() => setActive(c.id)}
+                className={`rounded-full border px-5 py-3.5 text-xs tracking-wide transition-all ${
+                  active === c.id
+                    ? "border-transparent bg-gradient-to-br from-ember to-ember-light font-semibold text-charcoal"
+                    : "border-line text-muted hover:text-cream"
+                }`}
+              >
+                {c.label}
+              </button>
+            ))}
+          </div>
+        </ScrollReveal>
 
         {/* dishes */}
-        <div
-          key={current.id}
-          id="menu-panel"
-          role="tabpanel"
-          className="grid animate-fade gap-x-12 gap-y-0 md:grid-cols-2"
-        >
-          {current.dishes.map((d) => (
-            <div
-              key={d.name}
-              className="flex items-baseline gap-4 border-b border-dashed border-line py-4"
-            >
-              <div className="flex-1">
-                <div className="font-display text-lg font-semibold text-cream">
-                  {d.veg && <span className="mr-1.5 text-sm text-green-400">●</span>}
-                  {d.name}
-                  {d.spicy && spicyIcon(d.spicy)}
-                  {d.popular && (
-                    <span className="ml-2 align-middle rounded bg-ember/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-ember">
-                      Popular
-                    </span>
-                  )}
+        <ScrollReveal delay={120}>
+          <div
+            key={current.id}
+            id="menu-panel"
+            role="tabpanel"
+            className="grid animate-fade gap-x-12 gap-y-0 md:grid-cols-2"
+          >
+            {current.dishes.map((d) => (
+              <div
+                key={d.name}
+                className="flex items-baseline gap-4 border-b border-dashed border-line py-4"
+              >
+                <div className="flex-1">
+                  <div className="font-display text-lg font-semibold text-cream">
+                    {d.veg && <span className="mr-1.5 text-sm text-green-400">●</span>}
+                    {d.name}
+                    {d.spicy && spicyIcon(d.spicy)}
+                    {d.popular && (
+                      <span className="ml-2 align-middle rounded bg-ember/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-ember">
+                        Popular
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-1 text-xs font-light text-muted">
+                    {d.description}
+                  </div>
                 </div>
-                <div className="mt-1 text-xs font-light text-muted">
-                  {d.description}
+                <div className="dish-leader" aria-hidden />
+                <div className="whitespace-nowrap font-display text-lg font-bold text-amber">
+                  {d.price}
                 </div>
               </div>
-              <div className="dish-leader" aria-hidden />
-              <div className="whitespace-nowrap font-display text-lg font-bold text-amber">
-                {d.price}
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        </ScrollReveal>
 
-        <p className="mt-12 text-center text-xs font-light text-muted">
-          All dishes fired fresh over{" "}
-          <span className="rounded bg-amber/10 px-2.5 py-1 text-[11px] tracking-wide text-amber">
-            Live Charcoal
-          </span>{" "}
-          ·{" "}
-          <span className="rounded bg-amber/10 px-2.5 py-1 text-[11px] tracking-wide text-amber">
-            Veg &amp; Non-Veg
-          </span>
-        </p>
+        <ScrollReveal delay={160}>
+          <p className="mt-12 text-center text-xs font-light text-muted">
+            All dishes fired fresh over{" "}
+            <span className="rounded bg-amber/10 px-2.5 py-1 text-[11px] tracking-wide text-amber">
+              Live Charcoal
+            </span>{" "}
+            ·{" "}
+            <span className="rounded bg-amber/10 px-2.5 py-1 text-[11px] tracking-wide text-amber">
+              Veg &amp; Non-Veg
+            </span>
+          </p>
+        </ScrollReveal>
       </div>
     </section>
   );
